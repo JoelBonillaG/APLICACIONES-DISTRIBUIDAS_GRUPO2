@@ -1,0 +1,32 @@
+server:
+  port: ${GATEWAY_PORT}
+
+spring:
+  application:
+    name: ${GATEWAY_NAME}
+  cloud:
+    gateway:
+      routes:
+        - id: inventory-service
+          uri: ${GATEWAY_URI_INVENTORY_SERVICE}
+          predicates:
+            - Path=/inventory/**
+        - id: orders-service
+          uri: ${GATEWAY_URI_ORDERS_SERVICE}
+          predicates:
+            - Path=/orders/**
+        - id: notifications-service
+          uri: ${GATEWAY_URI_NOTIFICATIONS_SERVICE}
+          predicates:
+            - Path=/notifications/**
+  main:
+    web-application-type: reactive
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI}
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
