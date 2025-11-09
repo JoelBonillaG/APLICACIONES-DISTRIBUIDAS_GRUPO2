@@ -1,0 +1,21 @@
+{
+  "properties": [
+    {
+      "name": "notifications.kafka.topics.stock-critical",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "notifications.kafka.topics.order-completed",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "notifications.kafka.topics.order-cancelled",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "notifications.mail.default-recipient",
+      "type": "java.lang.String"
+    }
+  ]
+}
+

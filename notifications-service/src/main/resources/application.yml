@@ -1,0 +1,42 @@
+server:
+  port: ${NOTIFICATIONS_PORT}
+
+spring:
+  application:
+    name: ${NOTIFICATIONS_NAME}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+    consumer:
+      group-id: ${KAFKA_CONSUMER_GROUP_NOTIFICATIONS}
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        '[spring.json.trusted.packages]': com.event_driver_architecture_kafka.common_domain.events,com.event_driver_architecture_kafka.common_domain.events.dto
+        '[spring.json.use.type.headers]': true
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      '[mail.smtp.auth]': true
+      '[mail.smtp.starttls.enable]': true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI}
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+notifications:
+  mail:
+    default-recipient: ${NOTIFICATIONS_RECIPIENT_EMAIL}
+  kafka:
+    topics:
+      stock-critical: ${STOCK_CRITICAL_TOPIC}
+      order-completed: ${ORDER_COMPLETED_TOPIC}
+      order-cancelled: ${ORDER_CANCELLED_TOPIC}
