@@ -1,0 +1,53 @@
+server:
+  port: ${INVENTORY_PORT}
+
+spring:
+  application:
+    name: ${INVENTORY_NAME}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+    consumer:
+      group-id: ${KAFKA_CONSUMER_GROUP_INVENTORY}
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        '[spring.json.trusted.packages]': com.event_driver_architecture_kafka.common_domain.events,com.event_driver_architecture_kafka.common_domain.events.dto
+        '[spring.json.use.type.headers]': true
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        '[spring.json.add.type.headers]': true
+  datasource:
+    url: jdbc:postgresql://${INVENTORY_DB_HOST}:${INVENTORY_DB_PORT}/${INVENTORY_DB_NAME}
+    username: ${INVENTORY_DB_USERNAME}
+    password: ${INVENTORY_DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+    show-sql: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI}
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+inventory:
+  kafka:
+    topics:
+      product-created: ${PRODUCT_CREATED_TOPIC}
+      product-updated: ${PRODUCT_UPDATED_TOPIC}
+      product-deleted: ${PRODUCT_DELETED_TOPIC}
+      stock-critical: ${STOCK_CRITICAL_TOPIC}
+      order-created: ${ORDER_CREATED_TOPIC}
+      order-cancelled: ${ORDER_CANCELLED_TOPIC}

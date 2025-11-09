@@ -1,0 +1,29 @@
+{
+  "properties": [
+    {
+      "name": "inventory.kafka.topics.product-created",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "inventory.kafka.topics.product-updated",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "inventory.kafka.topics.product-deleted",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "inventory.kafka.topics.stock-critical",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "inventory.kafka.topics.order-created",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "inventory.kafka.topics.order-cancelled",
+      "type": "java.lang.String"
+    }
+  ]
+}
+
