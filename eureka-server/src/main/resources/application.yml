@@ -1,0 +1,13 @@
+server:
+  port: ${EUREKA_PORT}
+
+spring:
+  application:
+    name: ${EUREKA_NAME}
+
+eureka:
+  instance:
+    hostname: ${EUREKA_HOST}
+  client:
+    register-with-eureka: false
+    fetch-registry: false
