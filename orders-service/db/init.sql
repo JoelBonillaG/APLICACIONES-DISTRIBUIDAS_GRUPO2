@@ -5,8 +5,11 @@ CREATE TABLE IF NOT EXISTS orders (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     customer_name VARCHAR(100) NOT NULL,
     status VARCHAR(50) NOT NULL,
+    total_amount DECIMAL(12, 2) NOT NULL DEFAULT 0,
     created_at TIMESTAMP NOT NULL DEFAULT NOW(),
-    updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+    updated_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    completed_at TIMESTAMP,
+    cancellation_reason VARCHAR(500)
 );
 
 CREATE TABLE IF NOT EXISTS order_item (

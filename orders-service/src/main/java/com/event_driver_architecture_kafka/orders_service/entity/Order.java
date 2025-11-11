@@ -52,7 +52,7 @@ public class Order {
     @Column(name = "completed_at")
     private LocalDateTime completedAt;
 
-    @Column(name = "cancellation_reason")
+    @Column(name = "cancellation_reason", length = 500)
     private String cancellationReason;
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -82,4 +82,3 @@ public class Order {
         return this;
     }
 }
-

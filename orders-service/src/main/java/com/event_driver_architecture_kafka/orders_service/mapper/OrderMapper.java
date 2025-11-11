@@ -20,12 +20,15 @@ public interface OrderMapper {
 
     OrderItemResponse toItemResponse(OrderItem item);
 
+    @Mapping(target = "orderId", source = "id")
     @Mapping(target = "items", source = "items")
     @Mapping(target = "totalAmount", expression = "java(order.getTotalAmount() != null ? order.getTotalAmount() : java.math.BigDecimal.ZERO)")
     OrderCreatedDataDto toOrderCreatedEvent(Order order);
 
+    @Mapping(target = "orderId", source = "id")
     OrderCompletedDataDto toOrderCompletedEvent(Order order);
 
+    @Mapping(target = "orderId", source = "id")
     @Mapping(target = "items", source = "items")
     @Mapping(target = "reason", source = "cancellationReason")
     OrderCancelledDataDto toOrderCancelledEvent(Order order);

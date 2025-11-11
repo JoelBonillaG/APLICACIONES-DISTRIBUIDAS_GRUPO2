@@ -66,6 +66,24 @@ services:
     volumes:
       - kafka-data:/var/lib/kafka/data
 
+  kafdrop:
+    image: obsidiandynamics/kafdrop
+    container_name: kafdrop
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    environment:
+
+      KAFKA_BROKERCONNECT: ${KAFKA_BOOTSTRAP_SERVERS_DOCKER}
+
+      JVM_OPTS: "-Xms32M -Xmx64M"
+
+      SERVER_SERVLET_CONTEXT_PATH: "/"
+    depends_on:
+      - kafka
+    networks:
+      - event-net
+
 networks:
   event-net:
     driver: bridge
