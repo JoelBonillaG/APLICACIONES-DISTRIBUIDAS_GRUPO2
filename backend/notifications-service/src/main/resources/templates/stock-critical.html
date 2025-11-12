@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerta de Stock Crítico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .header-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .content {
+            padding: 30px;
+        }
+        .alert-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+        .alert-box h2 {
+            color: #92400e;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        .product-info {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #64748b;
+        }
+        .info-value {
+            color: #0f172a;
+            font-weight: 500;
+        }
+        .stock-critical {
+            color: #dc2626;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .action-box {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+        .action-box p {
+            color: #1e40af;
+            margin: 0;
+        }
+        .footer {
+            background: #f8fafc;
+            padding: 20px;
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-icon">⚠️</div>
+            <h1>Alerta de Stock Crítico</h1>
+        </div>
+        <div class="content">
+            <div class="alert-box">
+                <h2>Acción Requerida</h2>
+                <p>El producto <strong>{{PRODUCT_NAME}}</strong> ha alcanzado su nivel crítico de stock y requiere atención inmediata.</p>
+            </div>
+            
+            <div class="product-info">
+                <div class="info-row">
+                    <span class="info-label">ID del Producto:</span>
+                    <span class="info-value">{{PRODUCT_ID}}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Nombre del Producto:</span>
+                    <span class="info-value"><strong>{{PRODUCT_NAME}}</strong></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Stock Actual:</span>
+                    <span class="info-value stock-critical">{{CURRENT_STOCK}} unidades</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Nivel Crítico:</span>
+                    <span class="info-value">{{CRITICAL_LEVEL}} unidades</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Diferencia:</span>
+                    <span class="info-value stock-critical">{{DIFFERENCE}} unidades por debajo del nivel crítico</span>
+                </div>
+            </div>
+            
+            <div class="action-box">
+                <p><strong>⚠️ Acción Requerida:</strong> Por favor, reponga existencias lo antes posible para evitar desabastecimiento.</p>
+            </div>
+        </div>
+        <div class="footer">
+            <p>Sistema de Gestión de Inventario - Notificación Automática</p>
+        </div>
+    </div>
+</body>
+</html>
+
