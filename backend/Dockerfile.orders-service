@@ -1,0 +1,33 @@
+# === Etapa 1: Build de la app ===
+FROM maven:3.9.9-eclipse-temurin-17 AS builder
+WORKDIR /app
+
+ARG GITHUB_TOKEN
+ENV GITHUB_TOKEN=${GITHUB_TOKEN}
+
+COPY ./settings.xml /root/.m2/settings.xml
+
+# Copiamos el POM padre
+COPY ./pom.xml ./pom.xml
+
+# Copiamos SOLO el POM del microservicio Inventory
+COPY ./notifications-service/pom.xml ./notifications-service/pom.xml
+
+# Descargamos dependencias del microservicio (incluye common-domain desde GitHub Packages)
+RUN mvn -B dependency:go-offline -f notifications-service/pom.xml
+
+# Copiamos el código del microservicio
+COPY ./notifications-service/src ./notifications-service/src
+
+# Compilamos SOLO el microservicio
+RUN mvn -f notifications-service/pom.xml clean package -DskipTests
+
+# === Etapa 2: Imagen final ===
+FROM eclipse-temurin:17-jdk-alpine
+WORKDIR /app
+
+# Copiamos el JAR generado en la etapa de build
+COPY --from=builder /app/notifications-service/target/*.jar notifications-service.jar
+
+EXPOSE 8090
+ENTRYPOINT ["java", "-jar", "inventory-service.jar"]
