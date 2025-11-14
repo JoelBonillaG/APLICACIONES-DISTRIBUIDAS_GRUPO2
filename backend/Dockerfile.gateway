@@ -1,0 +1,27 @@
+# === Etapa 1: Build de la app ===
+FROM maven:3.9.9-eclipse-temurin-17 AS builder
+WORKDIR /app
+
+# Copiamos el POM padre
+COPY ./pom.xml ./pom.xml
+
+# Copiamos SOLO el POM del microservicio Eureka
+COPY ./gateway/pom.xml ./gateway/pom.xml
+
+# Descargamos dependencias del microservicio (y su parent)
+RUN mvn -B dependency:go-offline -f gateway/pom.xml
+
+# Copiamos el código del microservicio
+COPY ./gateway/src ./gateway/src
+
+# Compilamos SOLO el microservicio
+RUN mvn -f gateway/pom.xml clean package -DskipTests
+
+# === Etapa 2: Imagen final ===
+FROM eclipse-temurin:17-jdk-alpine
+WORKDIR /app
+
+COPY --from=builder /app/gateway/target/*.jar gateway.jar
+
+EXPOSE 8761
+ENTRYPOINT ["java", "-jar", "gateway.jar"]

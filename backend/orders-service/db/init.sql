@@ -47,8 +47,9 @@ FOR EACH ROW
 EXECUTE FUNCTION set_orders_updated_at();
 
 INSERT INTO product_local (id, name, price, stock, active, updated_at) VALUES
-    ('11111111', 'Laptop Lenovo ThinkPad', 950.00, 25, TRUE, NOW()),
-    ('22222222', 'Monitor Dell 24"', 220.00, 40, TRUE, NOW()),
-    ('33333333', 'Teclado Mecánico Logitech', 120.00, 60, TRUE, NOW()),
-    ('44444444', 'Mouse Inalámbrico MX Master', 99.90, 35, TRUE, NOW()),
-    ('55555555', 'Docking Station USB-C', 180.00, 18, TRUE, NOW());
+    ('11111111-1111-1111-1111-111111111111', 'Laptop Lenovo ThinkPad', 950.00, 25, TRUE, NOW()),
+    ('22222222-2222-2222-2222-222222222222', 'Monitor Dell 24"', 220.00, 40, TRUE, NOW()),
+    ('33333333-3333-3333-3333-333333333333', 'Teclado Mecánico Logitech', 120.00, 60, TRUE, NOW()),
+    ('44444444-4444-4444-4444-444444444444', 'Mouse Inalámbrico MX Master', 99.90, 35, TRUE, NOW()),
+    ('55555555-5555-5555-5555-555555555555', 'Docking Station USB-C', 180.00, 18, TRUE, NOW())
+ON CONFLICT (id) DO NOTHING;

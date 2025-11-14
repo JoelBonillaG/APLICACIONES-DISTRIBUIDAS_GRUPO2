@@ -16,7 +16,6 @@
     <packaging>pom</packaging>
 
     <modules>
-        <module>common-domain</module>
         <module>eureka-server</module>
         <module>gateway</module>
         <module>inventory-service</module>
