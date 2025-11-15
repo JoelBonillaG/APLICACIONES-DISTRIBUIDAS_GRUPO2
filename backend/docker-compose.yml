@@ -1,9 +1,9 @@
 version: "3.8"
 
 services:
-  inventory-db:
+  inventory-db-driven:
     image: postgres:16-alpine
-    container_name: inventory-db
+    container_name: inventory-db-driven
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${INVENTORY_DB_NAME}
@@ -17,9 +17,9 @@ services:
     networks:
       - event-net
 
-  orders-db:
+  orders-db-driven:
     image: postgres:16-alpine
-    container_name: orders-db
+    container_name: orders-db-driven
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${ORDERS_DB_NAME}
@@ -33,9 +33,9 @@ services:
     networks:
       - event-net
 
-  zookeeper:
+  zookeeper-driven:
     image: confluentinc/cp-zookeeper:7.6.1
-    container_name: zookeeper
+    container_name: zookeeper-driven
     restart: unless-stopped
     ports:
       - "2181:2181"
@@ -50,7 +50,7 @@ services:
     container_name: kafka-driven
     restart: unless-stopped
     depends_on:
-      - zookeeper
+      - zookeeper-driven
     ports:
       - "9092:9092"
     environment:
@@ -66,9 +66,9 @@ services:
     volumes:
       - kafka-data:/var/lib/kafka/data
 
-  kafdrop:
+  kafdrop-driven:
     image: obsidiandynamics/kafdrop
-    container_name: kafdrop
+    container_name: kafdrop-driven
     restart: unless-stopped
     ports:
       - "9000:9000"
@@ -151,7 +151,7 @@ services:
     depends_on:
       - eureka-server-driven
       - kafka-driven
-      - inventory-db
+      - inventory-db-driven
     networks:
       - event-net
 
@@ -185,7 +185,7 @@ services:
     depends_on:
       - eureka-server-driven
       - kafka-driven
-      - orders-db
+      - orders-db-driven
     networks:
       - event-net
 
